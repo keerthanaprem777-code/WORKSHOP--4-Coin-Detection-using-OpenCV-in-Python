@@ -1,124 +1,233 @@
-# WORKSHOP--4-Coin-Detection-using-OpenCV-in-Python
-# SEC-DIP--Coin-Detection-using-OpenCV-in-Python
-
-## Name : Keerthana P
-# Reg.No: 212225240071
+# DIPTS__WS4
+# DIGITAL_IMAGE_PROCESSING_TECHNIQUES_WS4
 
 
+# EXPERIMENT: COIN DETECTION USING IMAGE PROCESSING AND SIMPLE BLOB DETECTOR
 
-## Aim:
-To develop an AI-based image processing system that can automatically detect and count coins in an image using Python and OpenCV, while visualizing all the intermediate processing steps such as grayscale conversion, blurring, edge detection, and contour detection.
-
-## OBJECTIVE:
-To apply fundamental computer vision techniques to identify circular objects (coins).
-
-To understand the use of image preprocessing and feature extraction using OpenCV.
-
-To display all intermediate outputs to explain how detection is achieved.
-
-To count and label the number of coins accurately.
-
-## ALGORITHM:
-Start
-
-Input the image (coins image file).
-
-Convert the image to grayscale to simplify analysis.
-
-Apply Gaussian Blur to reduce image noise and smooth edges.
-
-Apply Canny Edge Detection to find edges of coins.
-
-Find Contours in the edge-detected image.
-
-Filter Contours based on area (to remove small noise).
-
-8.Draw circles around detected coins and assign serial numbers.
-
-9.Count the total number of coins detected.
+**Name:** KEERTHANA p 
+**Register Number:** 212225240071
 
 
-### Program:
-```
+## 1. Aim
+To detect and count coins in an image using image processing techniques, morphological operations, and the Simple Blob Detector in OpenCV.
+
+## 2. Technologies Used
+- Python
+- OpenCV
+- NumPy
+- Matplotlib
+
+## 3. Libraries Used
+- `cv2` – Image processing and blob detection.
+- `numpy` – Image array operations.
+- `matplotlib.pyplot` – Displaying images and results.
+
+## 4. Procedure
+
+1. Import the required Python libraries.
+2. Read the input coin image using `cv2.imread()`.
+3. Display the original image using Matplotlib.
+4. Convert the original image into grayscale using `cv2.cvtColor()`.
+5. Split the image into Red, Green, and Blue channels using `cv2.split()`.
+6. Apply Binary Inverse Thresholding using `cv2.threshold()`.
+7. Create an elliptical structuring element using `cv2.getStructuringElement()`.
+8. Apply dilation using `cv2.dilate()` to expand the foreground regions.
+9. Configure Simple Blob Detector parameters.
+10. Set blob filtering conditions based on color, area, circularity, convexity, and inertia.
+11. Create the Simple Blob Detector using `cv2.SimpleBlobDetector_create()`.
+12. Detect blobs using `detector.detect()`.
+13. Count the detected coins using `len(keypoints)`.
+
+
+## PYTHON PROGRAMMING:
+## CODE:
+~~~
 import cv2
-import numpy as np
 import matplotlib.pyplot as plt
-import os
-image_path = "coin.jpg" 
-# Load image
-image = cv2.imread(image_path)
-if image is None:
-    raise FileNotFoundError(f"Image not found at {image_path}")
-gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-blurred = cv2.GaussianBlur(gray, (11, 11), 0)
-edges = cv2.Canny(blurred, 30, 150)
-contours, _ = cv2.findContours(edges.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-output = image.copy()
-
-coin_count = 0
-for contour in contours:
-    # Filter out small contours (noise)
-    area = cv2.contourArea(contour)
-    if area < 300:
-        continue
-
-    # Draw contour
-    ((x, y), radius) = cv2.minEnclosingCircle(contour)
-    if radius > 15:
-        coin_count += 1
-        cv2.circle(output, (int(x), int(y)), int(radius), (0, 255, 0), 2)
-        cv2.putText(output, f"{coin_count}", (int(x - 10), int(y + 10)),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
-
-print(f"Total coins detected: {coin_count}")
-Total coins detected: 1
-plt.figure(figsize=(12, 6))
-plt.subplot(1, 2, 1)
+import numpy as np
+~~~
+## CODE:
+~~~
+# Read image
+# Store it in the variable image
+image = cv2.imread(r"C:\Users\acer\Downloads\WhatsApp Image 2026-12-04 at 16.18.52.jpeg")
+~~~
+## CODE:
+~~~
+# Dont Change the Code 
+imageCopy = image.copy()
+plt.imshow(image[:,:,::-1]);
 plt.title("Original Image")
-plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-plt.axis("off")
-plt.subplot(1, 2, 2)
-plt.title(f"Detected Coins: {coin_count}")
-plt.imshow(cv2.cvtColor(output, cv2.COLOR_BGR2RGB))
-plt.axis("off")
-
 plt.show()
+# Expected output
+~~~
+## OUTPUT:
+<img width="493" height="537" alt="image" src="https://github.com/user-attachments/assets/f38a66cc-6193-47b6-b9a8-268fbb816ea2" />
 
-fig, axs = plt.subplots(1, 5, figsize=(20, 6))
+## CODE:
+~~~
+# Convert image to grayscale
+# Store it in the variable imageGray
+imageGray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+~~~
+## CODE:
+~~~
+plt.figure(figsize=(12,12))
+plt.subplot(121);plt.imshow(image[:,:,::-1]);plt.title("Original Image")
+plt.subplot(122); plt.imshow(imageGray,cmap='gray');plt.title("Grayscale Image"); plt.show()
+# Expected output
+~~~
+## OUTPUT:
+<img width="1226" height="648" alt="image" src="https://github.com/user-attachments/assets/c0c3f3f1-4ae3-430a-86e7-8b0ef3599e33" />
 
-axs[0].imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-axs[0].set_title("Original Image")
-axs[0].axis("off")
-
-axs[1].imshow(gray, cmap='gray')
-axs[1].set_title("Grayscale Image")
-axs[1].axis("off")
-
-axs[2].imshow(blurred, cmap='gray')
-axs[2].set_title("Blurred Image")
-axs[2].axis("off")
-
-axs[3].imshow(edges, cmap='gray')
-axs[3].set_title("Edge Detection (Canny)")
-axs[3].axis("off")
-
-axs[4].imshow(cv2.cvtColor(output, cv2.COLOR_BGR2RGB))
-axs[4].set_title(f"Detected Coins: {coin_count}")
-axs[4].axis("off")
-
-plt.tight_layout()
+## CODE:
+~~~
+# Split cell into channels
+# Store them in variables imageB, imageG, imageR
+imageRGB = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+# Split into RGB channels
+imageR, imageG, imageB = cv2.split(imageRGB)
+~~~
+## CODE:
+~~~
+plt.figure(figsize=(20,12))
+plt.subplot(141);plt.imshow(image[:,:,::-1]);plt.title("Original Image")
+plt.subplot(142);plt.imshow(imageB,cmap='gray');plt.title("Blue Channel")
+plt.subplot(143);plt.imshow(imageG,cmap='gray');plt.title("Green Channel")
+plt.subplot(144);plt.imshow(imageR,cmap='gray');plt.title("Red Channel");
 plt.show()
+# Expected output
+~~~
+## OUTPUT:
+<img width="1260" height="327" alt="image" src="https://github.com/user-attachments/assets/21109056-8ef9-4d9b-a44b-6d757570f88f" />
+
+## CODE:
+~~~
+threshold_value = 50
+# Binary inverse threshold
+_, thresh = cv2.threshold(imageGray,threshold_value,255,cv2.THRESH_BINARY_INV)
+~~~
+## CODE:
+~~~
+# Display the thresholded image
+plt.figure(figsize=(8, 7))
+plt.imshow(thresh, cmap='gray')
+plt.title("Threshold Binary Inverse")
+plt.axis("on")
+plt.show()
+# Expected output
+~~~
+## OUTPUT:
+<img width="477" height="512" alt="image" src="https://github.com/user-attachments/assets/47edb49e-577d-4a8a-8b6f-946cc896e0ef" />
+
+## CODE:
+~~~
+kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5, 5))
+~~~
+
+## CODE:
+~~~
+threshold_value = 40
+_, thresh1 = cv2.threshold(imageGray,threshold_value,255,cv2.THRESH_BINARY_INV)
+dilated = cv2.dilate(thresh1,kernel,iterations=2)
+~~~
+## CODE:
+~~~
+plt.figure(figsize=(8, 7))
+plt.imshow(dilated, cmap='gray')
+plt.title("Dilated Image Iteration 2")
+plt.axis("on")
+plt.show()
+~~~
+## OUTPUT:
+<img width="460" height="517" alt="image" src="https://github.com/user-attachments/assets/95ca97ef-a2b3-4ecf-ad96-9cd291a36932" />
+
+## CODE:
+~~~
+plt.figure(figsize=(8, 7))
+plt.imshow(dilated, cmap='gray')
+plt.title("Eroded Image")
+plt.axis("on")
+plt.show()
+~~~
+## OUTPUT:
+<img width="460" height="521" alt="image" src="https://github.com/user-attachments/assets/b3194bbd-be39-4bb2-b506-1335bfe6a79e" />
+
+## CODE:
+~~~
+params = cv2.SimpleBlobDetector_Params()
+
+params.filterByColor = True
+params.blobColor = 0
+
+params.minDistBetweenBlobs = 10
+
+# Area
+params.filterByArea = True
+params.minArea = 500
+params.maxArea = 50000
+
+# Circularity
+params.filterByCircularity = True
+params.minCircularity = 0.5
+
+# Convexity
+params.filterByConvexity = True
+params.minConvexity = 0.5
+
+# Inertia
+params.filterByInertia = True
+params.minInertiaRatio = 0.5
+~~~
+## CODE:
+~~~
+# Create SimpleBlobDetector
+detector = cv2.SimpleBlobDetector_create(params)
+~~~
+## CODE:
+~~~
+# Detect blobs
+keypoints = detector.detect(dilated)
+~~~
+## CODE:
+~~~
+# Print number of coins detected
+print("Number of coins detected:", len(keypoints))
+~~~
+## OUTPUT:
+<img width="407" height="78" alt="image" src="https://github.com/user-attachments/assets/3b2feb49-0799-4f9c-be6f-d49d2c957ede" />
 
 
-```
-## Output:
+## 5. Image Processing Functions Used
 
-<img width="777" height="407" alt="image" src="https://github.com/user-attachments/assets/d728efc0-c62e-4bc9-9ee1-5839f1064ec8" />
+| Function | Description |
+|---|---|
+| `cv2.imread()` | Reads the input image. |
+| `cv2.cvtColor()` | Converts the image into grayscale or RGB. |
+| `cv2.split()` | Separates image color channels. |
+| `cv2.threshold()` | Converts grayscale into a binary image. |
+| `cv2.getStructuringElement()` | Creates a morphological kernel. |
+| `cv2.dilate()` | Expands foreground regions. |
+| `cv2.SimpleBlobDetector_create()` | Creates a blob detector. |
+| `detector.detect()` | Detects blobs in the image. |
 
+## 6. Blob Detection Parameters
 
+- **Color:** Detects dark-colored blobs.
+- **Area:** Filters blobs based on minimum and maximum area.
+- **Circularity:** Identifies circular-shaped objects.
+- **Convexity:** Filters objects based on their convex shape.
+- **Inertia:** Filters objects based on their shape and elongation.
+- **Minimum Distance:** Maintains minimum distance between detected blobs.
 
+## 7. Result
 
-## Result:
-The system successfully detected and counted all coins in the given image.
+The coin detection experiment was performed successfully using OpenCV. The image was processed using grayscale conversion, thresholding, and morphological operations. The Simple Blob Detector identified the coin-like regions and calculated the number of detected blobs.
 
- 
+## 8. Conclusion
+
+This experiment demonstrates how image processing and blob detection techniques can be used to identify and count coins in an image. Simple Blob Detection helps identify objects based on their color, area, circularity, convexity, and inertia.
+
+**Submitted By:**  
+CHEVURU KOUSHIK
+**Register Number:** 212225240028
