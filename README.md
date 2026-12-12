@@ -115,6 +115,9 @@ plt.show()
 
 <img width="777" height="407" alt="image" src="https://github.com/user-attachments/assets/d728efc0-c62e-4bc9-9ee1-5839f1064ec8" />
 
+
+
+
 ## Result:
 The system successfully detected and counted all coins in the given image.
 
