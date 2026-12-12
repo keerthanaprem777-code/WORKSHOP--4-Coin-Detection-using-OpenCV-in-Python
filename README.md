@@ -1,10 +1,7 @@
-# DIPTS__WS4
-# DIGITAL_IMAGE_PROCESSING_TECHNIQUES_WS4
-
 
 # EXPERIMENT: COIN DETECTION USING IMAGE PROCESSING AND SIMPLE BLOB DETECTOR
 
-**Name:** KEERTHANA p 
+**Name:** KEERTHANA P
 **Register Number:** 212225240071
 
 
@@ -211,23 +208,6 @@ print("Number of coins detected:", len(keypoints))
 | `cv2.SimpleBlobDetector_create()` | Creates a blob detector. |
 | `detector.detect()` | Detects blobs in the image. |
 
-## 6. Blob Detection Parameters
-
-- **Color:** Detects dark-colored blobs.
-- **Area:** Filters blobs based on minimum and maximum area.
-- **Circularity:** Identifies circular-shaped objects.
-- **Convexity:** Filters objects based on their convex shape.
-- **Inertia:** Filters objects based on their shape and elongation.
-- **Minimum Distance:** Maintains minimum distance between detected blobs.
-
 ## 7. Result
 
 The coin detection experiment was performed successfully using OpenCV. The image was processed using grayscale conversion, thresholding, and morphological operations. The Simple Blob Detector identified the coin-like regions and calculated the number of detected blobs.
-
-## 8. Conclusion
-
-This experiment demonstrates how image processing and blob detection techniques can be used to identify and count coins in an image. Simple Blob Detection helps identify objects based on their color, area, circularity, convexity, and inertia.
-
-**Submitted By:**  
-CHEVURU KOUSHIK
-**Register Number:** 212225240028
